@@ -1,7 +1,3 @@
-============================================================
-FILE: agents/skills/frontend-conventions/SKILL.md
-============================================================
-
 ---
 name: frontend-conventions
 description: >
