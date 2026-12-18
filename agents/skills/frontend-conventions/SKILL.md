@@ -695,12 +695,52 @@ Small cleanup directly related to modified code is acceptable.
 
 ---
 
-## 24. Completion Report
+## 24. Mandatory Code Review and Review Resolution
+
+Every coding task MUST include a code review (CR) after implementation and
+before responding that the task is complete. This applies even to small
+changes. Review the entire diff produced for the user's prompt, not only the
+most recently edited file.
+
+1. Re-read the user's requirements and the applicable project instructions.
+   Review the implementation against the acceptance criteria.
+2. Conduct a separate, critical review pass as if reviewing another
+   developer's pull request. Inspect correctness, edge cases, architecture,
+   readability, maintainability, type safety, duplication, security,
+   accessibility, performance, and test coverage as applicable. Include
+   backend changes and API contracts when the task is full-stack.
+3. Identify concrete findings with their severity, file/location, impact,
+   and recommended correction. Do not invent findings merely to produce a
+   review. If there are none, report that no actionable findings were found.
+4. Resolve all valid, actionable findings introduced or affected by the task
+   before completion, including findings from review tools, if used.
+   Do not simply list review comments and leave their fixes to the user.
+   If a finding is incorrect, outside the approved scope, or cannot safely
+   be resolved, explain why and report it explicitly.
+5. Re-review the corrected diff and re-run all relevant validation commands
+   and tests after review fixes. Add or update tests when a finding changes
+   behavior or reveals a coverage gap. Never weaken tests, types, or lint rules
+   to conceal a defect.
+6. Repeat the review-and-fix cycle until there are no unresolved actionable
+   findings within scope, or transparently report the remaining blocker.
+   Do not claim that an independent reviewer, command, or test was used unless
+   it actually ran.
+
+A self-review is required for every coding task; use an independent review
+mechanism only if available, appropriate, and authorized. A passing linter,
+type check, or test suite alone is not a substitute for code review. Do not
+open a pull request or publish changes solely to obtain a review unless the
+user has authorized those actions.
+
+---
+
+## 25. Completion Report
 
 At the end of a frontend coding task, briefly report:
 
 - what changed
 - important implementation or architectural decisions
+- code review findings, fixes applied, and any unresolved findings with reasons
 - which validation commands were actually run
 - whether Biome passed
 - whether TypeScript passed
