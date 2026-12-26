@@ -1,0 +1,697 @@
+:root {
+	--page: #faf7f1;
+	--paper: #fffdf9;
+	--ink: #332921;
+	--muted: #706257;
+	--line: #ece2d7;
+	--terra: #a44731;
+	--terra-soft: #f9ebe1;
+	--sage: #4b5b42;
+	--sage-soft: #eaf0e3;
+	--hero: #fae8d9;
+	--card-radius: 21px;
+}
+
+body {
+	margin: 0;
+	color: var(--ink);
+	background: var(--page);
+}
+
+button,
+input,
+textarea {
+	font-family: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+a {
+	color: var(--terra);
+	text-underline-offset: 3px;
+}
+:focus-visible {
+	outline: 2px solid var(--terra);
+	outline-offset: 4px;
+}
+
+.shell {
+	width: min(1160px, calc(100% - 80px));
+	margin-inline: auto;
+}
+.site-header {
+	background: var(--paper);
+	border-block-end: 1px solid var(--line);
+}
+.header-content {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 76px;
+}
+.brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--ink);
+	text-decoration: none;
+	font-size: 23px;
+	font-weight: 800;
+	letter-spacing: -0.045em;
+	white-space: nowrap;
+}
+.brand-mark {
+	width: 40px;
+	height: 40px;
+	display: grid;
+	place-items: center;
+	background: var(--terra);
+	color: var(--paper);
+	border-radius: 13px;
+}
+.site-nav {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+}
+.site-nav a {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 42px;
+	padding: 8px 13px;
+	border-radius: 10px;
+	color: var(--muted);
+	text-decoration: none;
+	font-size: 14px;
+	font-weight: 650;
+	white-space: nowrap;
+}
+.site-nav a:where(:hover) {
+	background: #f7f1e9;
+	color: var(--terra);
+}
+.site-nav a:where([aria-current="page"]) {
+	background: var(--terra-soft);
+	color: var(--terra);
+}
+
+.main-content {
+	padding-block: 38px 0;
+}
+.dashboard-intro {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 20px;
+	margin-block-end: 25px;
+}
+.date-label {
+	display: inline-flex;
+	gap: 7px;
+	align-items: center;
+	color: #685447;
+	font-size: 14px;
+	font-weight: 600;
+	margin-block-end: 6px;
+}
+.date-label svg {
+	color: var(--terra);
+}
+.page-title {
+	font-size: clamp(2.35rem, 4.7vw, 3.35rem);
+	letter-spacing: -0.045em;
+	line-height: 1.12;
+	font-weight: 800;
+}
+.page-intro {
+	color: var(--muted);
+	font-size: 16px;
+	margin-block-start: 7px;
+}
+.primary-add {
+	flex-shrink: 0;
+	min-height: 46px;
+	padding-inline: 21px;
+	box-shadow: 0 3px 6px #9a3d2b20;
+}
+
+.progress-card {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	min-height: 257px;
+	border-radius: 24px;
+	border: 1px solid #efd9c9;
+	background: var(--hero);
+	display: flex;
+	align-items: center;
+}
+.progress-art {
+	position: absolute;
+	z-index: -1;
+	inset-block: 0;
+	inset-inline-end: 0;
+	width: 57%;
+	background-image:
+		linear-gradient(
+			to left,
+			var(--hero) 0%,
+			#fae8d9e8 13%,
+			#fae8d92b 48%,
+			transparent 68%
+		),
+		url("/iron-bowl.webp");
+	background-position:
+		center,
+		left 51%;
+	background-size: cover, cover;
+}
+.progress-content {
+	width: min(56%, 595px);
+	padding: 25px 34px 27px;
+}
+.intake-label {
+	color: #713b2c;
+}
+.intake-label h2 {
+	font-size: 17px;
+	font-weight: 700;
+}
+.intake-icon {
+	display: grid;
+	place-items: center;
+	width: 35px;
+	height: 35px;
+	border-radius: 11px;
+	background: #f4d7c5;
+}
+.intake-amount {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	color: #763925;
+	font-size: clamp(3rem, 6vw, 4.55rem);
+	font-weight: 800;
+	line-height: 1.04;
+	letter-spacing: -0.055em;
+	margin-block: 12px 10px;
+	font-variant-numeric: tabular-nums;
+}
+.intake-amount span {
+	font-size: 1.18rem;
+	font-weight: 650;
+	letter-spacing: 0;
+}
+.target-row {
+	color: #614538;
+	margin-block-end: 8px;
+}
+.target-row strong {
+	margin-inline-start: 4px;
+}
+.percentage {
+	font-variant-numeric: tabular-nums;
+	font-weight: 750;
+	color: #763925;
+}
+.intake-bar {
+	background: #eacbb9;
+}
+.target-copy {
+	color: #61483a;
+	margin-block-start: 10px;
+	min-height: 19px;
+}
+.reference-inline {
+	font-size: 12px;
+}
+.configure-target {
+	margin-block-start: 3px;
+	margin-inline-start: -10px;
+	padding-inline: 10px;
+	height: 33px;
+}
+
+.dashboard-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.77fr) minmax(0, 1fr);
+	gap: 24px;
+	margin-block-start: 24px;
+}
+.card {
+	background: var(--paper);
+	border: 1px solid var(--line);
+	border-radius: var(--card-radius);
+	box-shadow: 0 2px 5px #573a2605;
+}
+.card h2 {
+	font-size: 20px;
+	line-height: 1.3;
+}
+.icon-tile {
+	display: grid;
+	place-items: center;
+	flex: 0 0 auto;
+	width: 39px;
+	height: 39px;
+	border-radius: 12px;
+	color: var(--terra);
+	background: var(--terra-soft);
+}
+.icon-tile.sage {
+	background: var(--sage-soft);
+	color: var(--sage);
+}
+.muted {
+	color: var(--muted);
+}
+.mantine-InputWrapper-description {
+	color: var(--muted);
+}
+.mantine-Input-input::placeholder {
+	color: #776e66;
+}
+.card-header {
+	padding: 19px 23px;
+	border-block-end: 1px solid #f0e8de;
+}
+.meal-count {
+	border-radius: 30px;
+	background: #f5efe6;
+	color: var(--muted);
+	font-size: 12px;
+	font-weight: 650;
+	padding: 4px 11px;
+	white-space: nowrap;
+}
+.empty-meals {
+	padding: 23px 15px 24px;
+	display: grid;
+	justify-items: center;
+	text-align: center;
+}
+.empty-icon {
+	width: 60px;
+	height: 60px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: #faf0e7;
+	color: #a85c44;
+	margin-block-end: 10px;
+}
+.empty-title {
+	font-size: 17px;
+	margin-block-end: 3px;
+}
+.empty-action {
+	margin-block-start: 14px;
+}
+.meal-list,
+.idea-list,
+.ingredients {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+.meal-list {
+	padding-inline: 22px;
+}
+.meal-row {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 12px;
+	padding-block: 13px;
+	border-block-end: 1px solid var(--line);
+}
+.meal-row:last-child {
+	border-block-end: 0;
+}
+.meal-row-icon {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	background: var(--terra-soft);
+	color: var(--terra);
+	border-radius: 12px;
+}
+.meal-row-info {
+	overflow-wrap: anywhere;
+}
+.meal-row-value {
+	color: var(--terra);
+	white-space: nowrap;
+}
+.supplement-card {
+	padding: 17px 22px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 13px;
+}
+.supplement-card h2 {
+	font-size: 17px;
+	margin-block-end: 2px;
+}
+.supplement-check {
+	background: #faf1e7;
+	padding: 8px 12px;
+	border-radius: 10px;
+}
+.supplement-check label {
+	font-weight: 650;
+	cursor: pointer;
+}
+
+.ideas-card {
+	padding: 19px 20px 18px;
+}
+.ideas-intro {
+	margin-block: 8px 12px;
+}
+.idea-list {
+	display: grid;
+	gap: 8px;
+}
+.idea-button {
+	background: #f8f7ef;
+	border: 1px solid #eeede1;
+	padding: 10px 11px;
+	border-radius: 12px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	text-align: start;
+	color: var(--ink);
+}
+.idea-button:hover {
+	background: #eff1e7;
+	border-color: #dce2d3;
+}
+.idea-info {
+	display: grid;
+	gap: 2px;
+}
+.idea-info strong {
+	font-size: 14px;
+	line-height: 1.3;
+}
+.idea-info > span {
+	font-size: 12px;
+	line-height: 1.4;
+	color: var(--muted);
+}
+.idea-iron {
+	white-space: nowrap;
+	font-size: 12px;
+	color: var(--sage);
+	font-weight: 750;
+}
+.idea-arrow {
+	color: var(--sage);
+}
+.absorption-card {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 12px;
+	padding: 17px 18px;
+	background: #f4f5ed;
+	border-color: #e4e8d9;
+}
+.absorption-card h2 {
+	font-size: 17px;
+	margin-block-end: 4px;
+}
+.absorption-card summary {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	width: fit-content;
+	cursor: pointer;
+	font-size: 13px;
+	margin-block-start: 8px;
+	color: var(--sage);
+	font-weight: 750;
+}
+.absorption-card summary::-webkit-details-marker {
+	display: none;
+}
+.absorption-card details[open] summary svg {
+	transform: rotate(180deg);
+}
+.absorption-card ul {
+	padding-inline-start: 20px;
+	color: var(--muted);
+	font-size: 14px;
+}
+.absorption-card li {
+	padding-block-end: 5px;
+}
+.absorption-card :where(details) a {
+	display: inline-block;
+	font-size: 12px;
+}
+
+.site-footer {
+	margin-block-start: 28px;
+	border-block-start: 1px solid var(--line);
+	color: var(--muted);
+	padding-block: 17px 23px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 20px;
+	flex-wrap: wrap;
+}
+.site-footer a {
+	font-size: 12px;
+	color: #66574c;
+}
+.profile-page {
+	max-width: 760px;
+	margin-inline: auto;
+}
+.profile-page .page-intro {
+	margin-block-end: 23px;
+}
+.back-link {
+	margin-inline-start: -12px;
+	margin-block-end: 6px;
+}
+.profile-card {
+	padding: 23px;
+}
+.form-heading {
+	margin-block-end: 17px;
+}
+.reference-panel {
+	background: var(--terra-soft);
+	padding: 12px 15px;
+	border-radius: 12px;
+	margin-block-end: 17px;
+}
+.reference-panel a {
+	display: inline-block;
+	font-size: 12px;
+}
+
+.dialog-title {
+	font-size: 23px;
+	font-weight: 800;
+}
+.dialog-body {
+	padding-block-end: 22px;
+}
+.meal-tabs {
+	background: #f5eee6;
+	padding: 4px;
+	border-radius: 12px;
+}
+.meal-tabs button:not([data-active]) {
+	color: var(--muted);
+}
+.identify-button {
+	align-self: flex-start;
+}
+.ingredients-title {
+	font-size: 17px;
+}
+.ingredients {
+	border-block-start: 1px solid var(--line);
+	margin-block-start: 8px;
+}
+.ingredient-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 76px 63px 34px;
+	gap: 8px;
+	align-items: center;
+	border-block-end: 1px solid var(--line);
+	padding-block: 8px;
+}
+.ingredient-name {
+	overflow-wrap: anywhere;
+}
+.ingredient-name a {
+	font-size: 12px;
+}
+.ingredient-iron {
+	color: var(--terra);
+	white-space: nowrap;
+}
+.dialog-total {
+	background: var(--terra-soft);
+	color: #763925;
+	border-radius: 12px;
+	padding: 10px 13px;
+}
+.notice-region {
+	position: fixed;
+	inset-inline: 12px;
+	bottom: 20px;
+	z-index: 400;
+	pointer-events: none;
+	display: grid;
+	justify-items: center;
+}
+.notice {
+	color: white;
+	background: #494438;
+	border-radius: 11px;
+	padding: 10px 19px;
+	box-shadow: 0 2px 10px #33292132;
+}
+
+@media (max-width: 850px) {
+	.shell {
+		width: calc(100% - 48px);
+	}
+	.dashboard-grid {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 0.84fr);
+		gap: 16px;
+	}
+	.progress-content {
+		width: 62%;
+		padding-inline: 25px;
+	}
+	.card-header {
+		padding-inline: 16px;
+	}
+	.meal-row {
+		grid-template-columns: minmax(0, 1fr) auto auto;
+		gap: 7px;
+	}
+	.meal-row-icon {
+		display: none;
+	}
+	.meal-list {
+		padding-inline: 13px;
+	}
+	.meal-actions {
+		gap: 0;
+	}
+}
+@media (max-width: 650px) {
+	.shell {
+		width: calc(100% - 32px);
+	}
+	.header-content {
+		min-height: 64px;
+		gap: 8px;
+	}
+	.brand {
+		font-size: 18px;
+		gap: 6px;
+	}
+	.brand-mark {
+		width: 32px;
+		height: 32px;
+		border-radius: 10px;
+	}
+	.brand-mark svg {
+		width: 19px;
+	}
+	.site-nav {
+		gap: 3px;
+	}
+	.site-nav a {
+		padding: 6px 7px;
+		gap: 4px;
+		font-size: 12px;
+	}
+	.site-nav svg {
+		width: 16px;
+	}
+	.main-content {
+		padding-block-start: 26px;
+	}
+	.dashboard-intro {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 14px;
+		margin-block-end: 18px;
+	}
+	.progress-card {
+		min-height: 238px;
+	}
+	.progress-art {
+		width: 61%;
+		opacity: 0.79;
+		background-position:
+			center,
+			center,
+			left center;
+	}
+	.progress-content {
+		width: 76%;
+		padding-inline: 17px;
+		padding-block: 17px;
+	}
+	.progress-art {
+		background-image:
+			linear-gradient(
+				to bottom,
+				transparent 38%,
+				#fae8d988 63%,
+				var(--hero) 100%
+			),
+			linear-gradient(
+				to left,
+				var(--hero) 0%,
+				#fae8d9ef 25%,
+				#fae8d955 63%,
+				transparent 93%
+			),
+			url("/iron-bowl.webp");
+	}
+	.dashboard-grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 18px;
+		margin-block-start: 18px;
+	}
+	.profile-card {
+		padding: 16px;
+	}
+}
+@media (max-width: 370px) {
+	.site-nav svg {
+		display: none;
+	}
+	.progress-content {
+		width: 86%;
+	}
+	.ingredient-row {
+		grid-template-columns: minmax(0, 1fr) 65px 50px 28px;
+		gap: 4px;
+	}
+	.ingredient-iron {
+		font-size: 12px;
+	}
+}
